@@ -2,11 +2,14 @@
 
 A collection of graph algorithms implemented in C++.
 
-## Planned algorithms
+## Completed algorithms
 
 - Breadth-First Search (BFS)
 - Depth-First Search (DFS)
 - Connected Components
+
+## Planned algorithms
+
 - Topological Sort
 - Dijkstra Algorithm
 - Bellman-Ford Algorithm
@@ -18,6 +21,10 @@ A collection of graph algorithms implemented in C++.
 ```text
 include/   Header files
 src/       Source files
+```
+
+```text
+Planned:
 examples/  Usage examples
 tests/     Unit tests
 ```
