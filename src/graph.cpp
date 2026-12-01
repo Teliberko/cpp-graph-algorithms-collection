@@ -1,4 +1,5 @@
 #include "../include/graph.hpp"
+#include "../include/console-ui.hpp"
 
 int Graph::getVertexIndex(const std::string& name) const{
     for(int i = 0; i<vertexNames.size();i++){
@@ -84,12 +85,11 @@ void Graph::initGraph(){
     std::random_device rd;
     std::mt19937 gen(rd());
     std::uniform_int_distribution<int> dist(1,100);
-    std::string temp;
+
     int start;
     int distance;
     std::cout<<"Input size of your graph"<<std::endl;
-    std::getline(std::cin,temp);
-    int size = stoi(temp);
+    int size = getValue();
 
     for(int i = 0; i< size; i++){
         std::string s(1,'A' + i);

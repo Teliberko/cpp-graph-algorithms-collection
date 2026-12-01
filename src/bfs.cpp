@@ -1,15 +1,13 @@
 #include "../include/algorithms.hpp"
 
 
-void bfs(const Graph& graph){
+std::vector<int> bfs(const Graph& graph){
     std::queue<int> q;
     std::vector<int> bfsResult;
     std::string temp;
+    
     int size = graph.getSize();
-    std::cout<<"===BFS==="<<std::endl;
-    std::cout<<"Select your vertex"<<std::endl;
-    std::getline(std::cin,temp);
-    int index = stoi(temp);
+    int index = getValue("BFS");
  
     std::vector<bool> visited(size,false);
     visited[index] = true;
@@ -27,12 +25,7 @@ void bfs(const Graph& graph){
             }
         }
     }
-    std::cout<<"BFS result: ";
-    for(int i = 0; i<bfsResult.size();i++){
-        char vertex = 'A' + bfsResult[i];
-        std::cout<<vertex<< " ";
-    }
-    std::cout<<std::endl;
+    return bfsResult;
 }
 
 

@@ -1,17 +1,13 @@
 #include "../include/algorithms.hpp"
 
-void dfs(const Graph& graph){
+std::vector<int> dfs(const Graph& graph){
     std::string temp;
     std::stack<int> s;
     std::vector<int> dfsResult;
     int size;
     int current;
 
-    std::cout<<"===DFS==="<<std::endl;
-    std::cout<<"Select your vertex"<<std::endl;
-
-    std::getline(std::cin,temp);
-    int index = std::stoi(temp);
+    int index = getValue("DFS");
     size = graph.getSize();
     
     std::vector<bool> visited(size,false);
@@ -32,12 +28,7 @@ void dfs(const Graph& graph){
             }
         }
     }
-    std::cout<<"DFS result: ";
-    for(int i =0;i<dfsResult.size();i++){
-        char vertex = 'A' + dfsResult[i];
-        std::cout<<vertex<<" ";
-    }
-    std::cout<<std::endl;
+    return dfsResult;
 }
 
 

@@ -1,35 +1,28 @@
 #include "../include/graph.hpp"
 #include "../include/algorithms.hpp"
+#include "../include/console-ui.hpp"
 
 int main(){
     int key = 1;
     int choice;
     Graph graph(1); 
-    std::string temp;
+    std::vector<int> path;
 
     graph.initGraph();
     graph.displayGraph();
 
     while(key){
+        options();
 
-        std::cout<<"===Menu==="<<std::endl;
-        std::cout<<"1. BFS"<<std::endl;
-        std::cout<<"2. DFS"<<std::endl;
-        std::cout<<"3. Connected components"<<std::endl;
-        std::cout<<"4. Transpose"<<std::endl;
-        std::cout<<"5. Convert type of graph"<<std::endl;
-        std::cout<<"6. Show Graph"<<std::endl;
-        std::cout<<"0. Exit"<<std::endl;
-
-        std::getline(std::cin,temp);
-        choice = stoi(temp);
-
+        choice = getValue();
         switch(choice){
             case(1):
-                bfs(graph);
+                path = bfs(graph);
+                printOutput(path, "BFS");
             break;
             case(2):
-                dfs(graph);
+                path = dfs(graph);
+                printOutput(path, "DFS");
             break;
             case(3):
                 connectedComponents(graph);
@@ -49,7 +42,6 @@ int main(){
             default:
             break;
         }
-
     }
     return 0;
 }

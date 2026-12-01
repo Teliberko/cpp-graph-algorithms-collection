@@ -2,8 +2,12 @@
 
 
 void connectedComponents(const Graph& graph){
+    std::string namescc = "Weakly connected components";
+    std::string namewcc = "Strongly connected components";
+    std::string nameconcom = "Connected components";
     std::vector<std::vector<int>> wcc;
     std::vector<std::vector<int>> scc;
+    std::vector<std::vector<int>> cc;
     int type;
 
     type = graph.getType();
@@ -16,20 +20,14 @@ void connectedComponents(const Graph& graph){
             copy.convertType();
             wcc = undirectedConCom(copy); 
             scc = SCC(graph);
-            std::cout<<"Strongly connected components: ";
-            for(int i = 0; i<scc.size();i++){
-                std::cout<<"{";
-                for(int j =0; j<scc[i].size();j++){
-                std::cout<<scc[i][j]<<" ";
-            }
-        std::cout<<"}";
-    }
-    std::cout<<std::endl;
+            printOutput(wcc, namewcc);
+            printOutput(scc,namescc);
             break;
         }
         case 2:
         {
-            undirectedConCom(graph);
+            cc = undirectedConCom(graph);
+            printOutput(cc,nameconcom);
             break;
         }
         default:
@@ -57,19 +55,11 @@ std::vector<std::vector<int>> undirectedConCom(const Graph& graph){
             step++;
         }
     }
-    std::cout<<"Result of algorithm: ";
-    for(int i = 0; i<resultComponents.size();i++){
-        std::cout<<"{";
-        for(int j =0; j<resultComponents[i].size();j++){
-            std::cout<<resultComponents[i][j]<<" ";
-        }
-        std::cout<<"}";
-    }
-    std::cout<<std::endl;
+
     return resultComponents;
 }
 
-std::vector<std::vector<int>> SCC(const Graph& graph){
+std::vector<std::vector<int>> SCC(const Graph& graph){ //Kosaraju-Sharir alghorithm
     int size = graph.getSize();
     std::vector<std::vector<int>> resultComponents;
     std::vector<bool> visited(size,false);
