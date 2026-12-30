@@ -19,3 +19,6 @@ void recursiveDfs(const Graph& graph, int start,
 void connectedComponents(const Graph& graph); //main fuction for each types
 std::vector<std::vector<int>> undirectedConCom(const Graph& graph); //also WCC for directed graph
 std::vector<std::vector<int>> SCC(const Graph& graph); //for directed
+
+//TOPOLOGICAL SORT ALL FOR DIRECTED 
+std::vector<int> Kahn_Algorithm(const Graph& graph); //O(V + E)

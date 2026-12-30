@@ -6,7 +6,7 @@ int main(){
     int key = 1;
     int choice;
     Graph graph(1); 
-    std::vector<int> path;
+    std::vector<int> list;
 
     graph.initGraph();
     graph.displayGraph();
@@ -17,23 +17,26 @@ int main(){
         choice = getValue();
         switch(choice){
             case(1):
-                path = bfs(graph);
-                printOutput(path, "BFS");
+                list = bfs(graph);
+                printOutput(list, "BFS");
             break;
             case(2):
-                path = dfs(graph);
-                printOutput(path, "DFS");
+                list = dfs(graph);
+                printOutput(list, "DFS");
             break;
             case(3):
                 connectedComponents(graph);
             break;
             case(4):
+                list = Kahn_Algorithm(graph);
+                printOutput(list,"Topological sort");
+            case(5):
                 graph.transpose();
             break;
-            case(5):
+            case(6):
                 graph.convertType();
             break;
-            case(6):
+            case(7):
                 graph.displayGraph();
             break;
             case(0):

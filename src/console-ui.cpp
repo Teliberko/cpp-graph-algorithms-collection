@@ -6,13 +6,15 @@ void options(){
     std::cout<<"1. BFS"<<std::endl;
     std::cout<<"2. DFS"<<std::endl;
     std::cout<<"3. Connected components"<<std::endl;
-    std::cout<<"4. Transpose"<<std::endl;
-    std::cout<<"5. Convert type of graph"<<std::endl;
-    std::cout<<"6. Show Graph"<<std::endl;
+    std::cout<<"4. Topological sort"<<std::endl;
+    std::cout<<"5. Transpose"<<std::endl;
+    std::cout<<"6. Convert type of graph"<<std::endl;
+    std::cout<<"7. Show Graph"<<std::endl;
     std::cout<<"0. Exit"<<std::endl;
 }
 
 void printOutput(std::vector<int>& list,const std::string& text){
+    
     std::cout<<text<<" result: ";
     for(int i = 0; i< list.size();i++){
         char vertex = 'A' + list[i];
@@ -23,6 +25,9 @@ void printOutput(std::vector<int>& list,const std::string& text){
 
 
 void printOutput(std::vector<std::vector<int>>& list,const std::string& text){
+    if(list.size() == 0){
+        return;
+    }
     std::cout<<text<<" result: ";
         for(int i = 0; i<list.size();i++){
             std::cout<<"{";
